@@ -4,7 +4,7 @@ files="$(dirname $0)"
 bindto="unix:web.sock"
 
 export SERVER_NAME=jmft2.user.srcf.net
-export SCRIPT_NAME=/staging
+export SCRIPT_NAME=/pypew-staging
 
 . /home/jmft2/venvs/py312/bin/activate
 
