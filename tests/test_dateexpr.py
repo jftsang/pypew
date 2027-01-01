@@ -8,21 +8,22 @@ from pypew.dateexpr import parse
 
 
 class TestDateExpr(TestCase):
-    def test_simple(self):
+    def setUp(self):
         orig_dt_date = dt.date
-        with patch("datetime.date") as mock_date:
-            mock_date.today.return_value = date(2026, 4, 5)
-            mock_date.side_effect = lambda *args, **kw: orig_dt_date(*args, **kw)
+        patcher = patch("pypew.dateexpr.date")
+        self.addCleanup(patcher.stop)
+        mock_date = patcher.start()
+        mock_date.today.return_value = date(2026, 4, 5)
+        mock_date.side_effect = lambda *args, **kw: orig_dt_date(*args, **kw)
 
-            assert parse("Easter") == date(2026, 4, 5)
-            assert parse("Easter", 2027) == date(2027, 3, 28)
-            assert (
-                parse("Easter Monday") == parse("day after Easter") == date(2026, 4, 6)
-            )
-            assert parse("14 November") == date(2026, 11, 14)
-            assert parse("Christmas") == date(2026, 12, 25)
-            assert parse("Christmas", 2014) == dt.date(2014, 12, 25)
-            assert parse("Christmas") == parse("Christmas")
+    def test_simple(self):
+        assert parse("Easter") == date(2026, 4, 5)
+        assert parse("Easter", 2027) == date(2027, 3, 28)
+        assert parse("Easter Monday") == parse("day after Easter") == date(2026, 4, 6)
+        assert parse("14 November") == date(2026, 11, 14)
+        assert parse("Christmas") == date(2026, 12, 25)
+        assert parse("Christmas", 2014) == dt.date(2014, 12, 25)
+        assert parse("Christmas") == parse("Christmas")
 
     def test_relative_days_and_weeks(self):
         assert parse("3 days before Easter", 2026) == date(2026, 4, 2)
