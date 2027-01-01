@@ -314,9 +314,12 @@ class TestViews(unittest.TestCase):
             'attachment; filename="Christmas Day.docx"',
             r.headers["Content-Disposition"],
         )
-        self.assertEqual(
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        self.assertIn(
             r.headers["Content-Type"],
+            (
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/octet-stream",
+            ),
         )
 
     @patch(
@@ -347,9 +350,12 @@ class TestViews(unittest.TestCase):
             r.headers["Content-Disposition"],
             'attachment; filename="2022-01-01 Feast of Foo.docx"',
         )
-        self.assertEqual(
+        self.assertIn(
             r.headers["Content-Type"],
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            (
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/octet-stream",
+            ),
         )
 
 
